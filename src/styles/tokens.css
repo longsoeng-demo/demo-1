@@ -1,0 +1,229 @@
+/* ==========================================================================
+   KŌBŌ Design Tokens — Daylight Plaster (Light) & Kiln Night (Dark)
+   Follows Modern Web Guidance: color-scheme + light-dark() + media fallback
+   ========================================================================== */
+
+:root {
+  /* Raw Light Palette — Warm Alabaster Lime Plaster & Kiln Terracotta */
+  --bg-canvas-light: #f4efe6;
+  --bg-surface-light: #eae2d5;
+  --bg-elevated-light: #faf7f1;
+  --bg-subtle-light: #e2d8c7;
+  --bg-header-light: rgba(244, 239, 230, 0.86);
+  --bg-backdrop-light: rgba(26, 23, 20, 0.48);
+
+  --ink-primary-light: #1a1714;
+  --ink-secondary-light: #5a5147;
+  --ink-muted-light: #766c60;
+  --ink-inverse-light: #faf7f1;
+
+  --border-subtle-light: rgba(26, 23, 20, 0.11);
+  --border-strong-light: rgba(26, 23, 20, 0.24);
+
+  --accent-terracotta-light: #a64628;
+  --accent-terracotta-hover-light: #8c381e;
+  --accent-terracotta-soft-light: rgba(166, 70, 40, 0.1);
+  --accent-celadon-light: #4a5c49;
+  --accent-celadon-soft-light: rgba(74, 92, 73, 0.12);
+
+  --status-error-light: #b32d21;
+  --status-error-bg-light: rgba(179, 45, 33, 0.08);
+  --status-valid-light: #356343;
+
+  --scrollbar-thumb-light: #9e9384;
+  --scrollbar-track-light: #eae2d5;
+
+  /* Raw Dark Palette — Charred Cedar & Kiln Ember */
+  --bg-canvas-dark: #141210;
+  --bg-surface-dark: #1d1a17;
+  --bg-elevated-dark: #25211d;
+  --bg-subtle-dark: #2f2a25;
+  --bg-header-dark: rgba(20, 18, 16, 0.86);
+  --bg-backdrop-dark: rgba(8, 7, 6, 0.72);
+
+  --ink-primary-dark: #f2ece2;
+  --ink-secondary-dark: #b4aa9d;
+  --ink-muted-dark: #8e8477;
+  --ink-inverse-dark: #141210;
+
+  --border-subtle-dark: rgba(242, 236, 226, 0.11);
+  --border-strong-dark: rgba(242, 236, 226, 0.26);
+
+  --accent-terracotta-dark: #dc7a58;
+  --accent-terracotta-hover-dark: #e88e6e;
+  --accent-terracotta-soft-dark: rgba(220, 122, 88, 0.14);
+  --accent-celadon-dark: #93a991;
+  --accent-celadon-soft-dark: rgba(147, 169, 145, 0.14);
+
+  --status-error-dark: #f07b6e;
+  --status-error-bg-dark: rgba(240, 123, 110, 0.12);
+  --status-valid-dark: #7db88d;
+
+  --scrollbar-thumb-dark: #5c5349;
+  --scrollbar-track-dark: #1d1a17;
+
+  /* Active Semantic Tokens — Fallback default (Light) */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --bg-header: var(--bg-header-light);
+  --bg-backdrop: var(--bg-backdrop-light);
+
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-muted: var(--ink-muted-light);
+  --ink-inverse: var(--ink-inverse-light);
+
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+
+  --accent-terracotta: var(--accent-terracotta-light);
+  --accent-terracotta-hover: var(--accent-terracotta-hover-light);
+  --accent-terracotta-soft: var(--accent-terracotta-soft-light);
+  --accent-celadon: var(--accent-celadon-light);
+  --accent-celadon-soft: var(--accent-celadon-soft-light);
+
+  --status-error: var(--status-error-light);
+  --status-error-bg: var(--status-error-bg-light);
+  --status-valid: var(--status-valid-light);
+
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+
+  /* Fallback for browsers without light-dark() */
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --bg-header: var(--bg-header-dark);
+    --bg-backdrop: var(--bg-backdrop-dark);
+
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --ink-inverse: var(--ink-inverse-dark);
+
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+
+    --accent-terracotta: var(--accent-terracotta-dark);
+    --accent-terracotta-hover: var(--accent-terracotta-hover-dark);
+    --accent-terracotta-soft: var(--accent-terracotta-soft-dark);
+    --accent-celadon: var(--accent-celadon-dark);
+    --accent-celadon-soft: var(--accent-celadon-soft-dark);
+
+    --status-error: var(--status-error-dark);
+    --status-error-bg: var(--status-error-bg-dark);
+    --status-valid: var(--status-valid-dark);
+
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+  }
+
+  /* Modern dynamic tokens with light-dark() driven by computed color-scheme */
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --bg-header: light-dark(var(--bg-header-light), var(--bg-header-dark));
+    --bg-backdrop: light-dark(var(--bg-backdrop-light), var(--bg-backdrop-dark));
+
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --ink-inverse: light-dark(var(--ink-inverse-light), var(--ink-inverse-dark));
+
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+
+    --accent-terracotta: light-dark(var(--accent-terracotta-light), var(--accent-terracotta-dark));
+    --accent-terracotta-hover: light-dark(
+      var(--accent-terracotta-hover-light),
+      var(--accent-terracotta-hover-dark)
+    );
+    --accent-terracotta-soft: light-dark(
+      var(--accent-terracotta-soft-light),
+      var(--accent-terracotta-soft-dark)
+    );
+    --accent-celadon: light-dark(var(--accent-celadon-light), var(--accent-celadon-dark));
+    --accent-celadon-soft: light-dark(
+      var(--accent-celadon-soft-light),
+      var(--accent-celadon-soft-dark)
+    );
+
+    --status-error: light-dark(var(--status-error-light), var(--status-error-dark));
+    --status-error-bg: light-dark(var(--status-error-bg-light), var(--status-error-bg-dark));
+    --status-valid: light-dark(var(--status-valid-light), var(--status-valid-dark));
+
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+  }
+
+  /* Base color-scheme follows system preference, synced with <meta name="color-scheme"> */
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  accent-color: var(--accent-terracotta);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem);
+  --text-3xl: clamp(2.15rem, 1.65rem + 2vw, 3.35rem);
+  --text-display: clamp(2.65rem, 1.85rem + 3.1vw, 4.45rem);
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --header-height: 76px;
+  --section-pad: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);
+
+  /* Radii & Shadows */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 12px 32px rgba(18, 15, 12, 0.08);
+  --shadow-elevated: 0 24px 64px rgba(14, 11, 8, 0.22);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-med: 320ms;
+  --duration-slow: 560ms;
+}
+
+@supports not (scrollbar-color: auto) {
+  :root::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  :root::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+  :root::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
